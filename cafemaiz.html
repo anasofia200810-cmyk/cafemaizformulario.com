@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Maíz - Bienvenido | Welcome to Café Maíz</title>
+    <meta name="description" content="Página de acceso para Café Maíz. Access page for Café Maíz restaurant">
+    <style>
+        :root {
+            --cafe-claro: #d7ccc8;
+            --cafe-medio: #a1887f;
+            --cafe-oscuro: #5d4037;
+            --blanco: #ffffff;
+            --beige: #f5f5f5;
+            --texto-oscuro: #3e2723;
+            --focus-color: #2196F3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: var(--beige);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1rem;
+        }
+        
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--cafe-oscuro);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+            border-radius: 0 0 4px 0;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--cafe-claro);
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo h1 {
+            font-size: 2.5rem;
+            margin-left: 15px;
+            color: var(--cafe-oscuro);
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--cafe-oscuro);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(215, 204, 200, 0.8), rgba(215, 204, 200, 0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23d7ccc8"/><path d="M0 0L100 100M100 0L0 100" stroke="%23a1887f" stroke-width="1"/></svg>');
+            background-size: cover;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--cafe-oscuro);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--cafe-oscuro);
+            color: var(--blanco);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn:hover, .btn:focus {
+            background-color: var(--cafe-medio);
+            transform: translateY(-2px);
+            outline: none;
+            border-color: var(--focus-color);
+        }
+        
+        .form-section {
+            padding: 60px 0;
+            background-color: var(--blanco);
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--beige);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-container h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            color: var(--cafe-oscuro);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--cafe-claro);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--focus-color);
+            box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+            outline: none;
+        }
+        
+        .rating {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .rating input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .rating label {
+            font-size: 2rem;
+            color: var(--cafe-claro);
+            cursor: pointer;
+            margin: 0 5px;
+            transition: color 0.2s;
+        }
+        
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #ffc107;
+        }
+        
+        .rating input:focus + label {
+            outline: 2px solid var(--focus-color);
+            border-radius: 4px;
+        }
+        
+        .language-toggle {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .language-toggle button {
+            background: none;
+            border: 1px solid var(--cafe-medio);
+            padding: 8px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .language-toggle button.active {
+            background-color: var(--cafe-medio);
+            color: var(--blanco);
+        }
+        
+        .language-toggle button:focus {
+            outline: 2px solid var(--focus-color);
+        }
+        
+        .social-links {
+            text-align: center;
+            padding: 40px 0;
+            background-color: var(--cafe-claro);
+        }
+        
+        .social-links h3 {
+            margin-bottom: 20px;
+            color: var(--cafe-oscuro);
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .social-icon {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: var(--cafe-oscuro);
+            color: var(--blanco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .social-icon:hover, .social-icon:focus {
+            background-color: var(--cafe-medio);
+            transform: translateY(-3px);
+            outline: 2px solid var(--focus-color);
+        }
+        
+        footer {
+            background-color: var(--cafe-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .es {
+            display: block;
+        }
+        
+        .en {
+            display: none;
+        }
+        
+        /* Mejoras de accesibilidad visual */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        .high-contrast {
+            --cafe-claro: #f0e6d2;
+            --cafe-medio: #8b7355;
+            --cafe-oscuro: #3d2b1f;
+            --beige: #ffffff;
+            --texto-oscuro: #000000;
+            --focus-color: #ffff00;
+        }
+        
+        .contrast-toggle {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: var(--cafe-oscuro);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        
+        .contrast-toggle:focus {
+            outline: 2px solid var(--focus-color);
+        }
+        
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+            
+            .social-icons {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 50px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .form-container {
+                padding: 15px;
+            }
+        }
+        
+        /* Mejora para lectores de pantalla */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    
+    <button class="contrast-toggle" id="contrast-toggle" aria-pressed="false">
+        <span class="es">Alto contraste</span>
+        <span class="en">High contrast</span>
+    </button>
+    
+    <header role="banner">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon" aria-hidden="true">☕</span>
+                <h1>Café Maíz</h1>
+            </div>
+        </div>
+    </header>
+    
+    <main id="main-content" role="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-content es">
+                    <h2 id="hero-title">Bienvenido a Café Maíz</h2>
+                    <p>Disfruta de la mejor experiencia gastronómica con nuestros deliciosos platillos y bebidas preparadas con ingredientes frescos y de la más alta calidad.</p>
+                    <a href="#formulario" class="btn">Ingresa a Nuestro Sitio</a>
+                </div>
+                <div class="hero-content en">
+                    <h2 id="hero-title-en">Welcome to Café Maíz</h2>
+                    <p>Enjoy the best gastronomic experience with our delicious dishes and drinks prepared with fresh, high-quality ingredients.</p>
+                    <a href="#formulario" class="btn">Enter Our Site</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="form-section" id="formulario" aria-labelledby="form-title">
+            <div class="container">
+                <div class="language-toggle">
+                    <button id="btn-es" class="active" aria-pressed="true">
+                        <span class="es">Español</span>
+                        <span class="en">Spanish</span>
+                    </button>
+                    <button id="btn-en" aria-pressed="false">
+                        <span class="es">Inglés</span>
+                        <span class="en">English</span>
+                    </button>
+                </div>
+                
+                <div class="form-container">
+                    <h3 id="form-title" class="es">Ingresa tus datos</h3>
+                    <h3 id="form-title-en" class="en">Enter your information</h3>
+                    
+                    <form id="access-form" aria-labelledby="form-title">
+                        <div class="form-group">
+                            <label for="nombre" class="es">
+                                Nombre <span aria-hidden="true">*</span>
+                                <span class="sr-only">campo obligatorio</span>
+                            </label>
+                            <label for="nombre" class="en">
+                                Name <span aria-hidden="true">*</span>
+                                <span class="sr-only">required field</span>
+                            </label>
+                            <input type="text" id="nombre" class="form-control" required aria-required="true">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono" class="es">Número de teléfono (opcional)</label>
+                            <label for="telefono" class="en">Phone number (optional)</label>
+                            <input type="tel" id="telefono" class="form-control" aria-describedby="phone-help">
+                            <small id="phone-help" class="es sr-only">Este campo es opcional</small>
+                            <small id="phone-help-en" class="en sr-only">This field is optional</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ubicacion" class="es">
+                                ¿De qué parte visitas el local? <span aria-hidden="true">*</span>
+                                <span class="sr-only">campo obligatorio</span>
+                            </label>
+                            <label for="ubicacion" class="en">
+                                Where are you visiting from? <span aria-hidden="true">*</span>
+                                <span class="sr-only">required field</span>
+                            </label>
+                            <input type="text" id="ubicacion" class="form-control" required aria-required="true">
+                        </div>
+                        
+                        <fieldset class="form-group">
+                            <legend class="es">¿Cómo calificarías nuestro restaurante?</legend>
+                            <legend class="en">How would you rate our restaurant?</legend>
+                            <div class="rating" role="radiogroup" aria-labelledby="rating-label">
+                                <span id="rating-label" class="sr-only es">Selecciona una calificación de 1 a 5 estrellas</span>
+                                <span id="rating-label-en" class="sr-only en">Select a rating from 1 to 5 stars</span>
+                                
+                                <input type="radio" id="star1" name="rating" value="1" aria-labelledby="star1-label">
+                                <label for="star1" id="star1-label">
+                                    <span class="sr-only es">1 estrella, pobre</span>
+                                    <span class="sr-only en">1 star, poor</span>
+                                    <span aria-hidden="true">★</span>
+                                </label>
+                                
+                                <input type="radio" id="star2" name="rating" value="2" aria-labelledby="star2-label">
+                                <label for="star2" id="star2-label">
+                                    <span class="sr-only es">2 estrellas, regular</span>
+                                    <span class="sr-only en">2 stars, fair</span>
+                                    <span aria-hidden="true">★</span>
+                                </label>
+                                
+                                <input type="radio" id="star3" name="rating" value="3" aria-labelledby="star3-label">
+                                <label for="star3" id="star3-label">
+                                    <span class="sr-only es">3 estrellas, bueno</span>
+                                    <span class="sr-only en">3 stars, good</span>
+                                    <span aria-hidden="true">★</span>
+                                </label>
+                                
+                                <input type="radio" id="star4" name="rating" value="4" aria-labelledby="star4-label">
+                                <label for="star4" id="star4-label">
+                                    <span class="sr-only es">4 estrellas, muy bueno</span>
+                                    <span class="sr-only en">4 stars, very good</span>
+                                    <span aria-hidden="true">★</span>
+                                </label>
+                                
+                                <input type="radio" id="star5" name="rating" value="5" aria-labelledby="star5-label">
+                                <label for="star5" id="star5-label">
+                                    <span class="sr-only es">5 estrellas, excelente</span>
+                                    <span class="sr-only en">5 stars, excellent</span>
+                                    <span aria-hidden="true">★</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                        
+                        <button type="submit" class="btn es" style="width: 100%;">Acceder al Sitio</button>
+                        <button type="submit" class="btn en" style="width: 100%;">Access the Site</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <section class="social-links" aria-labelledby="social-title">
+            <div class="container">
+                <h3 id="social-title" class="es">Síguenos en redes sociales</h3>
+                <h3 id="social-title-en" class="en">Follow us on social media</h3>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1FKXYJmiqH/?mibextid=wwXIfr" class="social-icon" target="_blank" aria-label="Facebook de Café Maíz">
+                        <span aria-hidden="true">f</span>
+                    </a>
+                    <a href="https://www.instagram.com/cafemaiz.camargo?igsh=ZTZhbXV1dmVvZGxv" class="social-icon" target="_blank" aria-label="Instagram de Café Maíz">
+                        <span aria-hidden="true">📷</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer role="contentinfo">
+        <div class="container">
+            <p class="es">&copy; 2023 Café Maíz. Todos los derechos reservados.</p>
+            <p class="en">&copy; 2023 Café Maíz. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Funcionalidad de cambio de idioma
+        document.getElementById('btn-es').addEventListener('click', function() {
+            document.querySelectorAll('.es').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
+            document.getElementById('btn-es').classList.add('active');
+            document.getElementById('btn-es').setAttribute('aria-pressed', 'true');
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById('btn-en').setAttribute('aria-pressed', 'false');
+            
+            // Actualizar el idioma del documento
+            document.documentElement.lang = 'es';
+        });
+        
+        document.getElementById('btn-en').addEventListener('click', function() {
+            document.querySelectorAll('.es').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.en').forEach(el => el.style.display = 'block');
+            document.getElementById('btn-en').classList.add('active');
+            document.getElementById('btn-en').setAttribute('aria-pressed', 'true');
+            document.getElementById('btn-es').classList.remove('active');
+            document.getElementById('btn-es').setAttribute('aria-pressed', 'false');
+            
+            // Actualizar el idioma del documento
+            document.documentElement.lang = 'en';
+        });
+        
+        // Manejo del formulario
+        document.getElementById('access-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validación básica
+            const nombre = document.getElementById('nombre').value.trim();
+            const ubicacion = document.getElementById('ubicacion').value.trim();
+            
+            if (!nombre || !ubicacion) {
+                const errorMsg = document.documentElement.lang === 'es' 
+                    ? 'Por favor, completa los campos obligatorios' 
+                    : 'Please complete the required fields';
+                alert(errorMsg);
+                return;
+            }
+            
+            // Aquí normalmente enviarías los datos a un servidor
+            // Por ahora, solo redirigimos al sitio principal
+            window.location.href = 'https://cafemaiz.com.mx/';
+        });
+        
+        // Funcionalidad de alto contraste
+        document.getElementById('contrast-toggle').addEventListener('click', function() {
+            document.body.classList.toggle('high-contrast');
+            const isPressed = document.body.classList.contains('high-contrast');
+            this.setAttribute('aria-pressed', isPressed.toString());
+        });
+        
+        // Mejorar navegación por teclado en el sistema de estrellas
+        const starInputs = document.querySelectorAll('.rating input');
+        starInputs.forEach((input, index) => {
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' && index < starInputs.length - 1) {
+                    starInputs[index + 1].focus();
+                } else if (e.key === 'ArrowLeft' && index > 0) {
+                    starInputs[index - 1].focus();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
